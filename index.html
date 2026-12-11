@@ -61,7 +61,113 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/style.css">
+<style>
+:root{
+  --bg:#FFFBF7; --surface:#FFFFFF; --surface2:#FFF3EC;
+  --text:#4A3436; --muted:#8A6E72; --line:#F0DCD8;
+  --accent:#C75B7E; --accent2:#E59AB2; --gold:#C99A3C;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;line-height:1.85;font-size:16px}
+h1,h2,h3,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,251,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:960px;margin:0 auto}
+.logo{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;letter-spacing:.35em;color:var(--text);font-weight:600}
+nav{display:flex;gap:18px;font-size:13px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent)}
+@media(max-width:640px){nav{display:none}.logo{letter-spacing:.25em}}
+
+/* hero */
+.hero{padding:44px 0 8px;text-align:center}
+.hero-photo{width:min(420px,88vw);margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(199,91,126,.18)}
+.hero-photo img{width:100%;height:auto}
+.hero h1{font-size:clamp(30px,6vw,44px);letter-spacing:.18em;margin-top:28px;font-weight:600}
+.hero .reading{color:var(--muted);letter-spacing:.4em;font-size:13px;margin-top:2px}
+.hero .tagline{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(17px,3.6vw,21px);margin-top:16px;color:var(--accent)}
+.hero .lead{max-width:640px;margin:14px auto 0;color:var(--text);font-size:15px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-size:14px;border:1px solid var(--accent);color:var(--accent);background:transparent;transition:.2s}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#B34C6E}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:36px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 10px;text-align:center}
+.stat .num{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(20px,4vw,27px);color:var(--accent);font-weight:600;line-height:1.3}
+.stat .lbl{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* sections */
+section{padding:44px 0 8px}
+.sec-title{text-align:center;margin-bottom:22px}
+.sec-title h2{font-size:clamp(22px,4.5vw,28px);letter-spacing:.12em;font-weight:600}
+.sec-title .en{color:var(--accent2);font-size:12px;letter-spacing:.35em;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px}
+.card p+p{margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+
+/* songs */
+.songs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.songs{grid-template-columns:1fr}}
+.song{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.song h3{font-size:17px;margin-bottom:6px}
+.song h3 .no{color:var(--accent2);margin-right:8px}
+.song p{font-size:14px;color:var(--text)}
+.song .use{font-size:12.5px;color:var(--gold);margin-top:8px}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.work-grid{grid-template-columns:1fr}}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.work h3{font-size:16px;color:var(--accent);margin-bottom:6px}
+.work p{font-size:14px}
+.price{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-top:14px}
+.price h3{font-size:17px;margin-bottom:10px}
+.price table{width:100%;border-collapse:collapse;font-size:14.5px}
+.price td{padding:8px 4px;border-bottom:1px dashed var(--line)}
+.price td:last-child{text-align:right;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--accent);white-space:nowrap}
+.price tr:last-child td{border-bottom:none}
+
+/* links */
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.link-grid{grid-template-columns:repeat(2,1fr)}}
+.link-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-size:14px;color:var(--text)}
+.link-grid a:hover{border-color:var(--accent2);color:var(--accent)}
+
+/* profile with photo */
+.profile-flex{display:flex;gap:26px;align-items:flex-start}
+.profile-flex .p-photo{flex:0 0 300px;border-radius:var(--radius);overflow:hidden}
+.profile-flex .p-photo img{width:100%;height:auto}
+.profile-flex .p-text{flex:1}
+@media(max-width:700px){.profile-flex{flex-direction:column}.profile-flex .p-photo{flex:none;width:min(320px,100%);margin:0 auto}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gallery figure{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{width:100%;height:auto}
+.gallery figcaption{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 6px}
+.gallery figcaption a{color:var(--muted)}
+.gallery figcaption a:hover{color:var(--accent)}
+.gallery figure a img{transition:.2s}
+.gallery figure a:hover img{opacity:.88}
+
+.song .listen{margin-top:10px;font-size:13.5px}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:12.5px}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+</style>
 </head>
 <body>
 
@@ -84,7 +190,7 @@
 
   
   <div class="hero">
-    <div class="hero-photo"><img src="images/main.jpg" alt="SMIRE（すみれ）" fetchpriority="high"></div>
+    <div class="hero-photo"><img src="main.jpg" alt="SMIRE（すみれ）" fetchpriority="high"></div>
     <h1>SMIRE<span class="sr-only">（すみれ）｜笑顔とハッピーを届けるシンガーソングライター</span></h1>
     <div class="reading">す み れ</div>
     <p class="tagline">笑顔とハッピーを届ける、AIアイドル＆シンガーソングライター</p>
@@ -123,7 +229,7 @@
     <div class="sec-title"><div class="en">Profile</div><h2>プロフィール</h2></div>
     <div class="card">
       <div class="profile-flex">
-        <div class="p-photo"><img src="images/profile.jpg" loading="lazy" decoding="async" alt="SMIRE（すみれ）"></div>
+        <div class="p-photo"><img src="profile.jpg" loading="lazy" decoding="async" alt="SMIRE（すみれ）"></div>
         <div class="p-text">
           <p>SMIRE（すみれ）。笑顔を届けるシンガーソングライター／AIアイドル。2024年2月に活動開始。TikTokを本拠地に毎朝オリジナルソングを発表し続け、制作したオリジナルソングは500曲以上、うち200曲以上をTuneCore Japanを通じて世界185カ国以上へ配信中。楽曲全体ではUGC＆ショート動画で累計6,000万回以上再生され、看板曲「輝ける場所へ」はシングル版＋アルバム版の合算で3,000万回以上再生（いずれもTuneCore Japanマイルストーン認定）。同曲のリニューアル版は iTunes Store イタリアのJ-Popトップソングで最高6位を記録しました。</p>
           <p>歌詞は本人のオリジナルで、楽曲はAIと一緒に作っています。ファンからは「心の支えになっている」という声が届き、その感謝を歌に変えて届け返すことが活動の原動力です。</p>
@@ -184,10 +290,10 @@
   <section id="gallery">
     <div class="sec-title"><div class="en">Gallery</div><h2>ギャラリー</h2></div>
     <div class="gallery">
-      <figure><a href="https://vt.tiktok.com/ZSs27Nwub/" target="_blank" rel="noopener"><img src="images/g_yasashii.jpg" loading="lazy" decoding="async" alt="やさしい色の季節 ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs27Nwub/" target="_blank" rel="noopener">やさしい色の季節 ♪</a></figcaption></figure>
-      <figure><a href="https://vt.tiktok.com/ZSs27pKkg/" target="_blank" rel="noopener"><img src="images/g_canele.jpg" loading="lazy" decoding="async" alt="秋色カヌレ ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs27pKkg/" target="_blank" rel="noopener">秋色カヌレ ♪</a></figcaption></figure>
-      <figure><a href="https://vt.tiktok.com/ZSs278saJ/" target="_blank" rel="noopener"><img src="images/g_kohaku.jpg" loading="lazy" decoding="async" alt="琥珀色の恋 ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs278saJ/" target="_blank" rel="noopener">琥珀色の恋 ♪</a></figcaption></figure>
-      <figure><a href="https://vt.tiktok.com/ZSs2t8Vfn/" target="_blank" rel="noopener"><img src="images/g_baton.jpg" loading="lazy" decoding="async" alt="バトン ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs2t8Vfn/" target="_blank" rel="noopener">バトン ♪</a></figcaption></figure>
+      <figure><a href="https://vt.tiktok.com/ZSs27Nwub/" target="_blank" rel="noopener"><img src="g_yasashii.jpg" loading="lazy" decoding="async" alt="やさしい色の季節 ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs27Nwub/" target="_blank" rel="noopener">やさしい色の季節 ♪</a></figcaption></figure>
+      <figure><a href="https://vt.tiktok.com/ZSs27pKkg/" target="_blank" rel="noopener"><img src="g_canele.jpg" loading="lazy" decoding="async" alt="秋色カヌレ ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs27pKkg/" target="_blank" rel="noopener">秋色カヌレ ♪</a></figcaption></figure>
+      <figure><a href="https://vt.tiktok.com/ZSs278saJ/" target="_blank" rel="noopener"><img src="g_kohaku.jpg" loading="lazy" decoding="async" alt="琥珀色の恋 ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs278saJ/" target="_blank" rel="noopener">琥珀色の恋 ♪</a></figcaption></figure>
+      <figure><a href="https://vt.tiktok.com/ZSs2t8Vfn/" target="_blank" rel="noopener"><img src="g_baton.jpg" loading="lazy" decoding="async" alt="バトン ジャケット"></a><figcaption><a href="https://vt.tiktok.com/ZSs2t8Vfn/" target="_blank" rel="noopener">バトン ♪</a></figcaption></figure>
     </div>
   </section>
 
